@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelEase Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <div class="logo">
+                    <i class="fas fa-globe-americas"></i>
+                    <h1>TravelEase</h1>
+                </div>
+            </div>
+            <div class="header-right">
+                <span id="userWelcome">Welcome, User</span>
+                <button id="logoutBtn" class="btn-secondary">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="dashboard-nav">
+            <button class="nav-btn active" data-tab="destinations">
+                <i class="fas fa-map-marker-alt"></i> Destinations
+            </button>
+            <button class="nav-btn" data-tab="bookings">
+                <i class="fas fa-suitcase"></i> My Bookings
+            </button>
+            <button class="nav-btn" data-tab="new-booking">
+                <i class="fas fa-plus-circle"></i> New Booking
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Destinations Tab -->
+            <div id="destinations" class="tab-content active">
+                <div class="section-header">
+                    <h2>Popular Destinations</h2>
+                    <p>Discover amazing places around the world</p>
+                </div>
+                <div id="destinationsGrid" class="destinations-grid">
+                    <!-- Destinations will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Bookings Tab -->
+            <div id="bookings" class="tab-content">
+                <div class="section-header">
+                    <h2>My Bookings</h2>
+                    <button class="btn-primary" id="refreshBookings">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+                <div class="bookings-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Destination</th>
+                                <th>Travel Date</th>
+                                <th>Travelers</th>
+                                <th>Total Price</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookingsTableBody">
+                            <!-- Bookings will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- New Booking Tab -->
+            <div id="new-booking" class="tab-content">
+                <div class="section-header">
+                    <h2>Create New Booking</h2>
+                </div>
+                <form id="bookingForm" class="booking-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="destinationSelect">Destination</label>
+                            <select id="destinationSelect" name="destination_id" required>
+                                <option value="">Select Destination</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="travelDate">Travel Date</label>
+                            <input type="date" id="travelDate" name="travel_date" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="travelerName">Traveler Name</label>
+                            <input type="text" id="travelerName" name="traveler_name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="travelerEmail">Traveler Email</label>
+                            <input type="email" id="travelerEmail" name="traveler_email" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="travelerPhone">Traveler Phone</label>
+                            <input type="tel" id="travelerPhone" name="traveler_phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="numTravelers">Number of Travelers</label>
+                            <input type="number" id="numTravelers" name="num_travelers" min="1" value="1" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="specialRequests">Special Requests</label>
+                        <textarea id="specialRequests" name="special_requests" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-check-circle"></i> Confirm Booking
+                        </button>
+                        <button type="reset" class="btn-secondary">Reset</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Booking Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content success">
+            <div class="modal-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3>Booking Confirmed!</h3>
+            <p id="successMessage">Your booking has been successfully created. A confirmation message has been sent to your email.</p>
+            <button class="btn-primary" onclick="closeSuccessModal()">Continue</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
